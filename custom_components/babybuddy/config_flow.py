@@ -57,7 +57,7 @@ class BabyBuddyFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         entry: config_entries.ConfigEntry,
     ) -> BabyBuddyOptionsFlowHandler:
         """Get the options flow for this handler."""
-        return BabyBuddyOptionsFlowHandler(entry)
+        return BabyBuddyOptionsFlowHandler()
 
     def __init__(self) -> None:
         """Initiate config flow."""
@@ -152,10 +152,6 @@ class BabyBuddyFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 class BabyBuddyOptionsFlowHandler(config_entries.OptionsFlow):
     """Handle babybuddy options."""
 
-    def __init__(self, entry: config_entries.ConfigEntry) -> None:
-        """Init object."""
-        self.entry = entry
-
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -166,11 +162,11 @@ class BabyBuddyOptionsFlowHandler(config_entries.OptionsFlow):
         options: dict[vol.Optional, Any] = {
             vol.Optional(
                 TEMPERATURE,
-                default=self.entry.options.get(TEMPERATURE, None),
+                default=self.config_entry.options.get(TEMPERATURE, None),
             ): vol.In([UnitOfTemperature.CELSIUS, UnitOfTemperature.FAHRENHEIT]),
             vol.Optional(
                 CONF_WEIGHT_UNIT,
-                default=self.entry.options.get(CONF_WEIGHT_UNIT, None),
+                default=self.config_entry.options.get(CONF_WEIGHT_UNIT, None),
             ): vol.In(
                 [
                     UnitOfMass.KILOGRAMS,
@@ -181,11 +177,11 @@ class BabyBuddyOptionsFlowHandler(config_entries.OptionsFlow):
             ),
             vol.Optional(
                 CONF_FEEDING_UNIT,
-                default=self.entry.options.get(CONF_FEEDING_UNIT, None),
+                default=self.config_entry.options.get(CONF_FEEDING_UNIT, None),
             ): vol.In([UnitOfVolume.MILLILITERS, UnitOfVolume.FLUID_OUNCES]),
             vol.Optional(
                 CONF_SCAN_INTERVAL,
-                default=self.entry.options.get(
+                default=self.config_entry.options.get(
                     CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
                 ),
             ): cv.positive_int,
